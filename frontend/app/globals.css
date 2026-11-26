@@ -1,0 +1,255 @@
+
+@import "tailwindcss";
+
+/* Enable class-based dark mode in Tailwind CSS v4 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+
+  --background: #ffffff;
+  --foreground: #111111;
+  --surface: #ffffff;
+  --surface-soft: #fafafa;
+  --secondary: #625b56;
+  --border: #e5e5e5;
+
+  --interaction-blue: #004a91;
+  --interaction-blue-hover: #003b75;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: #141414;
+  --foreground: #f5f5f5;
+  --surface: #1c1c1c;
+  --surface-soft: #242424;
+  --secondary: #b5b5b5;
+  --border: #383838;
+
+  --interaction-blue: #78acdf;
+  --interaction-blue-hover: #a3c9ee;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #dce9f5;
+  color: #111111;
+}
+
+.dark ::selection {
+  background: #24435e;
+  color: #ffffff;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* THEME-AWARE COLORS */
+
+.bg-theme {
+  background: var(--background);
+}
+
+.bg-surface {
+  background: var(--surface);
+}
+
+.bg-surface-soft {
+  background: var(--surface-soft);
+}
+
+.text-primary {
+  color: var(--foreground);
+}
+
+.text-secondary,
+.muted {
+  color: var(--secondary);
+}
+
+.border-theme {
+  border-color: var(--border);
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+/* INTERACTIVE LINKS */
+
+.interactive-link {
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: 5px;
+  transition: color 0.2s ease;
+}
+
+.interactive-link:hover,
+.interactive-link:focus-visible {
+  color: var(--interaction-blue);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.interactive-link:active {
+  color: var(--interaction-blue-hover);
+}
+
+.interactive-heading {
+  color: inherit;
+  transition: color 0.2s ease;
+}
+
+a:hover .interactive-heading,
+a:focus-visible .interactive-heading {
+  color: var(--interaction-blue);
+}
+
+.interactive-icon {
+  color: inherit;
+  transition: color 0.2s ease;
+}
+
+.interactive-icon:hover,
+.interactive-icon:focus-visible {
+  color: var(--interaction-blue);
+}
+
+/* OUTLINED BUTTONS */
+
+.interactive-button {
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.interactive-button:hover,
+.interactive-button:focus-visible {
+  color: var(--interaction-blue);
+  border-color: var(--interaction-blue);
+}
+
+.interactive-button:active {
+  transform: scale(0.98);
+}
+
+/* FILLED BUTTONS */
+
+.interactive-button-filled {
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.interactive-button-filled:hover,
+.interactive-button-filled:focus-visible {
+  border-color: var(--interaction-blue);
+  background-color: #1c2b3b;
+  color: #ffffff;
+}
+
+.interactive-button-filled:active {
+  transform: scale(0.98);
+}
+
+.dark .interactive-button-filled:hover,
+.dark .interactive-button-filled:focus-visible {
+  border-color: var(--interaction-blue);
+  background-color: #dbe9f6;
+  color: #111111;
+}
+
+/* NAVIGATION LINKS */
+
+.nav-link {
+  position: relative;
+  padding-bottom: 4px;
+  color: var(--secondary);
+  transition: color 0.2s ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--interaction-blue);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible,
+.nav-link-active {
+  color: var(--interaction-blue);
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after,
+.nav-link-active::after {
+  transform: scaleX(1);
+}
+
+/* ACCESSIBILITY */
+
+:focus-visible {
+  outline: 2px solid var(--interaction-blue);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
