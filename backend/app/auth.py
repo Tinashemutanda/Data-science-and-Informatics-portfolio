@@ -1,4 +1,4 @@
-
+﻿
 from datetime import datetime, timedelta, timezone
 
 import jwt
@@ -44,6 +44,7 @@ def require_admin(
             credentials.credentials,
             settings.jwt_secret_key,
             algorithms=["HS256"],
+            options={"require": ["exp", "iat", "sub"]},
         )
 
         username = payload.get("sub")
@@ -59,4 +60,5 @@ def require_admin(
             detail="Invalid or expired authentication token",
             headers={"WWW-Authenticate": "Bearer"},
         )
+
 

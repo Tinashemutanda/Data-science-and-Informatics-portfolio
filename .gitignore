@@ -11,3 +11,5 @@ __pycache__/
 ml/artifacts/
 .vercel/
 out/
+.venv/
+venv/

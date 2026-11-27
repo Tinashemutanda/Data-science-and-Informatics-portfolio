@@ -1,5 +1,8 @@
-
-from fastapi import Depends, FastAPI, HTTPException, status
+﻿
+from fastapi import Depends, FastAPI, HTTPException, Request, status
+from slowapi import Limiter, _rate_limit_exceeded_handler
+from slowapi.util import get_remote_address
+from slowapi.errors import RateLimitExceeded
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from sqlalchemy import select, text
@@ -26,6 +29,14 @@ app = FastAPI(
     title="Portfolio API",
     description="Backend for my Data Science and Informatics portfolio",
     version="0.1.0",
+)
+
+limiter = Limiter(key_func=get_remote_address)
+app.state.limiter = limiter
+
+app.add_exception_handler(
+    RateLimitExceeded,
+    _rate_limit_exceeded_handler,
 )
 
 app.add_middleware(
@@ -107,7 +118,11 @@ class AdminLoginResponse(BaseModel):
     "/api/admin/login",
     response_model=AdminLoginResponse,
 )
-def admin_login(credentials: AdminLoginRequest):
+@limiter.limit("5/minute")
+def admin_login(
+    request: Request,
+    credentials: AdminLoginRequest,
+):
     valid_username = (
         credentials.username == settings.admin_username
     )
@@ -273,3 +288,4 @@ async def delete_project(
 
     await session.delete(project)
     await session.commit()
+
