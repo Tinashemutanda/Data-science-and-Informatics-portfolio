@@ -1,4 +1,4 @@
-
+﻿
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
@@ -103,33 +103,3 @@ class SkillRead(BaseModel):
     name: str
     category: str
     evidence: str | None
-
-
-# ---------------------------------
-# Machine learning prediction schemas
-# ---------------------------------
-
-class PredictionRequest(BaseModel):
-    sepal_length: float = Field(gt=0, le=20)
-    sepal_width: float = Field(gt=0, le=20)
-    petal_length: float = Field(gt=0, le=20)
-    petal_width: float = Field(gt=0, le=20)
-
-
-class PredictionResponse(BaseModel):
-    class_name: str
-    probabilities: dict[str, float]
-    model_version: str
-    source: str
-
-
-# ---------------------------------
-# Statistical analysis schema
-# ---------------------------------
-
-class DistributionResponse(BaseModel):
-    bins: list[float]
-    counts: list[int]
-    mean: float
-    std: float
-    n: int
